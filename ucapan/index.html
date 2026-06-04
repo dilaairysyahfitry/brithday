@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 19th Birthday M. Dito Rahmadiansyah! 🎖️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, html {
+            height: 100%;
+            font-family: 'Poppins', sans-serif;
+            background: #0b110c;
+            color: #ffffff;
+            overflow: hidden;
+        }
+
+        /* Ambient Background Grid and Lighting */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(34, 76, 42, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(20, 40, 24, 0.6) 0%, transparent 60%),
+                linear-gradient(180deg, rgba(11, 17, 12, 0.8) 0%, #0b110c 100%);
+            z-index: 1;
+        }
+
+        /* Radar/Tactical Style Grid Overlay */
+        .grid-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(76, 175, 80, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(76, 175, 80, 0.04) 1px, transparent 1px);
+            z-index: 2;
+        }
+
+        /* Welcome Screen (Mengatasi Kebijakan Autoplay Musik di Browser) */
+        #gatekeeper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #070a07;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 1s ease;
+        }
+
+        .gate-btn {
+            font-family: 'Orbitron', sans-serif;
+            background: transparent;
+            color: #4caf50;
+            border: 2px solid #4caf50;
+            padding: 20px 40px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            border-radius: 5px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(76, 175, 80, 0.3);
+            text-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .gate-btn:hover {
+            background: #4caf50;
+            color: #070a07;
+            box-shadow: 0 0 30px rgba(76, 175, 80, 0.7);
+        }
+
+        .gate-subtitle {
+            margin-top: 15px;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.4);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Main Layout */
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1.2s ease-out;
+        }
+
+        .container.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Card Utama */
+        .card {
+            background: rgba(18, 28, 20, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            width: 90%;
+            max-width: 500px;
+            border-radius: 20px;
+            padding: 40px 35px;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6), inset 0 0 20px rgba(76,175,80,0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Hologram Laser Scanning Line Effect */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #4caf50, #d4af37, #4caf50, transparent);
+            animation: scan 3s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Lencana Komando */
+        .mil-badge {
+            font-family: 'Orbitron', sans-serif;
+            background: rgba(212, 175, 55, 0.15);
+            color: #d4af37;
+            border: 1px solid #d4af37;
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            text-shadow: 0 0 5px rgba(212, 175, 55, 0.4);
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.7);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .name-banner {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.9rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            background: linear-gradient(45deg, #ffffff, #81c784, #d4af37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 8px rgba(76,175,80,0.3));
+        }
+
+        .quote-box {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #b0bec5;
+            text-align: justify;
+            margin-bottom: 30px;
+            position: relative;
+            padding: 0 5px;
+        }
+
+        /* Tombol Utama */
+        .action-btn {
+            font-family: 'Orbitron', sans-serif;
+            width: 100%;
+            padding: 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #2e7d32;
+            color: #ffffff;
+            border: 1px solid #4caf50;
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.4);
+        }
+
+        .action-btn:hover {
+            background: #388e3c;
+            box-shadow: 0 6px 25px rgba(76, 175, 80, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* Hidden Tactical Intelligence Message Box */
+        .tactical-intel {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            background: rgba(10, 15, 11, 0.9);
+            border-radius: 8px;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-top: 0;
+            border: 1px solid transparent;
+            text-align: left;
+        }
+
+        .tactical-intel.open {
+            max-height: 400px;
+            opacity: 1;
+            padding: 20px;
+            margin-top: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .intel-title {
+            font-family: 'Orbitron', sans-serif;
+            color: #d4af37;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed rgba(212,175,55,0.4);
+            padding-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .intel-body {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #cfd8dc;
+        }
+
+        /* Audio Equalizer Bars CSS Animation */
+        .eq-container {
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 20px;
+            opacity: 0.6;
+        }
+
+        .eq-bar {
+            width: 3px;
+            background: #4caf50;
+            height: 2px;
+            border-radius: 1px;
+        }
+
+        .playing .eq-bar {
+            animation: bounce 0.8s ease infinite alternate;
+        }
+
+        .playing .eq-bar:nth-child(2) { animation-delay: 0.2s; animation-duration: 0.6s; }
+        .playing .eq-bar:nth-child(3) { animation-delay: 0.4s; animation-duration: 0.9s; }
+        .playing .eq-bar:nth-child(4) { animation-delay: 0.1s; animation-duration: 0.7s; }
+
+        @keyframes bounce {
+            0% { height: 3px; }
+            100% { height: 20px; }
+        }
+
+        /* Ambient floating light particles */
+        .particle {
+            position: absolute;
+            background: rgba(76, 175, 80, 0.2);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 3;
+            animation: floatUp 12s infinite linear;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) translateX(50px) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Layer Effects -->
+    <div class="bg-overlay"></div>
+    <div class="grid-lines"></div>
+    <div id="particles-container"></div>
+
+    <!-- Halaman Gerbang Keamanan (Wajib untuk Memulai Lagu) -->
+    <div id="gatekeeper">
+        <button class="gate-btn" onclick="initializeWeb()">BUKA AKSES KOMANDO</button>
+        <div class="gate-subtitle">Klik untuk mengaktifkan sistem & audio</div>
+    </div>
+
+    <!-- Tampilan Utama Website -->
+    <div class="container" id="mainContainer">
+        <div class="card">
+            <div class="mil-badge">TARUNA 19 • Batalyon Bday</div>
+            <h1>Selamat Ulang Tahun</h1>
+            <div class="name-banner">M. Dito Rahmadiansyah</div>
+            
+            <div class="quote-box">
+                "Selamat memasuki gerbang usia 19 tahun. Hari ini bukan sekadar pergantian angka, melainkan momentum langkah awal menuju pembentukan karakter yang lebih tangguh. Di pundakmu ada impian besar, di dadamu mengalir semangat juang perkasa. Tetaplah melatih diri, kuatkan kedisiplinan, dan jadilah versi terbaik dari dirimu!"
+            </div>
+            
+            <div class="btn-group">
+                <button class="action-btn" onclick="toggleIntel()">Buka Perintah Operasi 🎖️</button>
+            </div>
+
+            <!-- Pesan Kejutan Rahasia Bertema TNI -->
+            <div id="intelBlock" class="tactical-intel">
+                <div class="intel-title">
+                    <span>STRATEGIC INTEL: TARGET TNI</span>
+                    <span style="font-size: 0.65rem; color: rgba(255,255,255,0.4);">CONFIDENTIAL</span>
+                </div>
+                <div class="intel-body">
+                    Siap, Sersan! Jalan menuju seragam loreng <strong>Tentara Nasional Indonesia (TNI)</strong> membutuhkan mental baja, fisik yang tak kenal lelah, dan kesetiaan mutlak pada Ibu Pertiwi.<br><br>
+                    Jadikan usia 19 ini sebagai kawah candradimuka pribadimu. Jaga fisik, asah kecerdasan, dan kuatkan mental prajuritmu sejak detik ini. Ingat: <em>"Prajurit sejati tidak dilahirkan dari kemudahan, melainkan dari ujian berat yang diselesaikan dengan gemilang!"</em><br><br>
+                    <strong>Kado terbaik adalah keberhasilanmu kelak memakai baret hijau/merah/marun kebanggaan. Avignam Jagat Samagram! 🇲🇨🪖</strong>
+                </div>
+            </div>
+
+            <!-- Audio Equalizer Graph Visualizer Decor -->
+            <div class="eq-container playing" id="eq">
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Music Loop 
+         Menggunakan instrumen Mars TNI / Cinematic Army Drum Beat yang gagah -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+    </audio>
+
+    <script>
+        // Membuat partikel dekorasi bercahaya hijau militer secara acak
+        const container = document.getElementById('particles-container');
+        for (let i = 0; i < 25; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            const size = Math.random() * 6 + 2;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 6 + 8) + 's';
+            particle.style.animationDelay = (Math.random() * 5) + 's';
+            if (Math.random() > 0.5) {
+                particle.style.backgroundColor = 'rgba(212, 175, 55, ' + (Math.random() * 0.3 + 0.1) + ')';
+            }
+            container.appendChild(particle);
+        }
+
+        // Fungsi Aktivasi Web: Musik Berputar & Efek Transisi Mulus
+        function initializeWeb() {
+            const gatekeeper = document.getElementById('gatekeeper');
+            const mainContainer = document.getElementById('mainContainer');
+            const music = document.getElementById('bgMusic');
+            
+            // Animasi transisi menghilangkan pembuka
+            gatekeeper.style.opacity = '0';
+            setTimeout(() => {
+                gatekeeper.style.display = 'none';
+                mainContainer.classList.add('active'); // Memunculkan kartu ucapan
+            }, 1000);
+
+            // Memutar musik
+            music.volume = 0.4;
+            music.play().catch(err => {
+                console.log("Audio play blocked by browser validation rule.");
+            });
+        }
+
+        // Fungsi Membuka Kotak Pesan Komando TNI (Accordion Slide Effect)
+        function toggleIntel() {
+            const intel = document.getElementById('intelBlock');
+            intel.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
